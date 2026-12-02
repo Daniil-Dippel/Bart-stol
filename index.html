@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#15191d">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="BART ENERGY — интерактивная витрина электрооборудования. Выбирайте предметы на рабочем столе, знакомьтесь с товарами и собирайте заявку.">
+  <title>BART ENERGY — Всё под рукой</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/noto-regular.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/noto-bold.woff" crossorigin>
+  <link rel="preload" as="image" href="assets/bench/workbench.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="raster3d.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog" data-i18n="skip">Перейти к каталогу</a>
+  <header class="header" id="site-header">
+    <div class="header-inner">
+      <a href="#workbench" class="brand" aria-label="BART ENERGY — главная"><img src="assets/logo-dark.webp" alt="BART ENERGY"></a>
+      <nav class="desktop-nav" aria-label="Основные разделы">
+        <a class="nav-link active" href="#workbench" data-nav="workbench" data-i18n="workbench">Рабочий стол</a>
+        <a class="nav-link" href="#catalog" data-nav="catalog" data-i18n="catalog">Каталог</a>
+        <a class="nav-link" href="#solutions" data-nav="solutions" data-i18n="solutions">Решения</a>
+        <a class="nav-link" href="#contact" data-nav="contact" data-i18n="contact">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <label class="language-select" aria-label="Язык / Language"><span data-icon="globe"></span><select id="language" aria-label="Язык сайта"><option value="ru">РУ</option><option value="kg">КЫР</option><option value="en">EN</option></select></label>
+        <button class="icon-button theme-button" type="button" data-action="theme" data-title="theme" aria-label="Переключить тему"><span data-icon="sun"></span></button>
+        <button class="icon-button" type="button" data-action="search" data-title="search" aria-label="Поиск"><span data-icon="search"></span></button>
+        <button class="button header-quote" type="button" data-action="quote"><span data-icon="bag"></span><span class="quote-label" data-i18n="quote">Заявка</span><span class="count-mark" data-quote-count>0</span></button>
+        <button class="icon-button mobile-toggle" id="mobile-toggle" type="button" data-action="menu" aria-expanded="false" aria-controls="mobile-menu" data-title="menu" aria-label="Меню"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Мобильное меню"><a href="#workbench" data-i18n="workbench">Рабочий стол</a><a href="#catalog" data-i18n="catalog">Каталог</a><a href="#solutions" data-i18n="solutions">Решения</a><a href="#contact" data-i18n="contact">Контакты</a></nav>
+      <div class="mobile-menu-settings"><div class="language-buttons"><button type="button" data-lang="ru">РУ</button><button type="button" data-lang="kg">КЫР</button><button type="button" data-lang="en">EN</button></div><button class="button subtle" type="button" data-action="theme"><span data-icon="sun"></span><span data-i18n="themeShort">Тема</span></button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="workbench" aria-label="Интерактивный рабочий стол">
+      <div class="bench" id="bench">
+        <div class="bench-texture" aria-hidden="true"></div>
+        <div class="bench-light" aria-hidden="true"></div>
+        <div class="bench-vignette" aria-hidden="true"></div>
+        <div class="bench-topline">
+          <div class="bench-edition"><span class="edition-dot"></span><span data-i18n="sceneEdition">BART / ИНТЕРАКТИВНАЯ ВИТРИНА</span></div>
+          <div class="scene-settings"><button type="button" class="scene-tool" data-action="lamp" aria-pressed="false" data-title="lamp"><span data-icon="lamp"></span><span data-i18n="lamp">Свет</span></button><button type="button" class="scene-tool" data-action="motion" aria-pressed="true" data-title="motion"><span data-icon="motion"></span><span class="motion-caption" data-i18n="motion">Движение</span></button></div>
+        </div>
+        <div class="bench-layout">
+          <div class="bench-intro-area">
+            <div class="bench-intro" id="bench-intro">
+              <span class="hero-eyebrow"><span class="tiny-line"></span><span data-i18n="heroLocation">БИШКЕК · ЭЛЕКТРООБОРУДОВАНИЕ</span></span>
+              <h1><span data-i18n="heroTitle1">Всё под</span><br> <em data-i18n="heroTitle2">рукой<span>.</span></em></h1>
+              <p class="hero-description" data-i18n="heroDescription">От первой детали до готового проекта. Выбирайте оборудование прямо на рабочем столе.</p>
+              <div class="hero-buttons"><button class="button primary" type="button" data-action="browse"><span data-icon="grid"></span><span data-i18n="openCatalog">Открыть каталог</span></button><button class="button outline-dark" type="button" data-action="first-object"><span data-icon="cube"></span><span data-i18n="exploreDesk">Осмотреть стол</span></button></div>
+              <div class="hero-instruction"><div class="instruction-icon" data-icon="cursor"></div><div><b data-i18n="deskHintTitle">Каждый предмет — раздел сайта</b><span data-i18n="deskHint">Наведите или нажмите, чтобы приблизить.</span></div></div>
+            </div>
+            <div class="bench-inspector" id="bench-inspector" hidden aria-live="polite"></div>
+          </div>
+          <div class="desk-scene" id="desk-scene">
+            <div class="desk-grid-lines" aria-hidden="true"></div>
+            <div class="desk-crosshair c1" aria-hidden="true"></div><div class="desk-crosshair c2" aria-hidden="true"></div>
+            <div class="desk-object-plane" id="desk-objects" role="group" aria-label="Категории на рабочем столе"></div>
+            <div class="desk-footer" aria-hidden="true"><span data-i18n="deskTopView">ВИД СВЕРХУ / ОБЪЁМНЫЙ СЛОЙ</span><span>5 <i></i> 01—05</span></div>
+          </div>
+        </div>
+        <div class="bench-bottomline"><span class="bench-bottom-hint"><span data-icon="hand"></span><span data-i18n="illustrationNote">Объёмные образы категорий</span></span><div class="bench-pagination" id="bench-pagination" aria-label="Категории"></div><a class="bench-catalog-link" href="#catalog"><span data-i18n="allEquipment">Всё оборудование</span><span class="down-mark" aria-hidden="true"></span></a></div>
+      </div>
+      <div class="catalog-ribbon"><div class="ribbon-item"><span class="ribbon-index">01</span><b id="ribbon-products">47</b><span data-i18n="ribbonProducts">товаров в каталоге</span></div><div class="ribbon-item"><span class="ribbon-index">02</span><b id="ribbon-categories">10</b><span data-i18n="ribbonCategories">категорий</span></div><div class="ribbon-item"><span class="ribbon-index">03</span><b>3</b><span data-i18n="ribbonLanguages">языка интерфейса</span></div><button type="button" class="ribbon-more" data-action="browse"><span data-icon="search"></span><span data-i18n="ribbonAction">Подбор по параметрам</span></button></div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading"><div><div class="section-kicker"><span class="section-number">01</span><span data-i18n="catalogKicker">ОТ ЗАДАЧИ К ИЗДЕЛИЮ</span></div><h2 data-i18n="catalogTitle">Точное попадание<span>.</span></h2><p data-i18n="catalogDescription">Найдите нужное оборудование, сравните параметры и добавьте в проект.</p></div><button class="button secondary section-compare" type="button" data-action="comparison"><span data-icon="compare"></span><span data-i18n="compare">Сравнение</span><span class="light-count" data-compare-count>0</span></button></div>
+      <div class="catalog-toolbar">
+        <form class="catalog-search" id="catalog-search-form" role="search"><span data-icon="search"></span><input id="catalog-search" type="search" autocomplete="off" data-placeholder="searchPlaceholder" aria-label="Поиск по каталогу" placeholder="Название, маркировка или номинал"><button class="clear-search" type="button" data-action="clear-search" data-title="clearSearch" aria-label="Очистить поиск" hidden><span data-icon="x"></span></button><kbd class="search-key">/</kbd></form>
+        <button class="button filter-button secondary" id="filter-toggle" type="button" data-action="filters" aria-expanded="false" aria-controls="parameter-filters"><span data-icon="sliders"></span><span data-i18n="filters">Фильтры</span><span class="filter-dot" id="filter-dot" hidden></span></button>
+        <label class="sort-field"><span class="sr-only" data-i18n="sort">Сортировка</span><select id="sort"><option value="featured" data-i18n="sortFeatured">По подборке</option><option value="name" data-i18n="sortName">По названию</option><option value="current" data-i18n="sortCurrent">По номинальному току</option><option value="price" data-i18n="sortPrice">По цене</option></select></label>
+      </div>
+      <div class="category-bar" id="category-bar" role="group" aria-label="Группы товаров"></div>
+      <div class="parameter-filters" id="parameter-filters" hidden>
+        <div class="filter-field"><label for="category-select" data-i18n="category">Категория</label><select id="category-select"></select></div>
+        <div class="filter-field"><label for="current-min" data-i18n="current">Номинальный ток, А</label><div class="range"><input id="current-min" type="number" min="0" inputmode="decimal" data-placeholder="from" placeholder="От" aria-label="Минимальный ток"><span>—</span><input id="current-max" type="number" min="0" inputmode="decimal" data-placeholder="to" placeholder="До" aria-label="Максимальный ток"></div></div>
+        <div class="filter-field"><label for="voltage-select" data-i18n="voltage">Класс напряжения, кВ</label><select id="voltage-select"></select></div>
+        <button class="button subtle" type="button" data-action="reset-filters"><span data-icon="x"></span><span data-i18n="reset">Сбросить</span></button>
+        <p class="filter-error" id="filter-error" hidden></p>
+      </div>
+      <div class="result-line"><div><b id="result-count" aria-live="polite"></b><span class="result-divider"></span><span class="muted" id="result-group"></span></div><button class="text-button" type="button" id="reset-results" data-action="reset-filters" hidden data-i18n="resetFilters">Снять фильтры</button></div>
+      <div class="product-grid" id="product-grid" aria-label="Товары"></div>
+      <div class="load-more-wrap"><span class="muted" id="catalog-progress"></span><button class="button secondary load-more" type="button" id="load-more" data-action="load-more"><span data-i18n="loadMore">Показать ещё</span><span data-icon="plus"></span></button></div>
+      <noscript><div class="empty-state">Включите JavaScript, чтобы открыть интерактивный каталог.</div></noscript>
+    </section>
+
+    <section class="section solutions-section" id="solutions">
+      <div class="section-heading"><div><div class="section-kicker"><span class="section-number">02</span><span data-i18n="solutionsKicker">РАБОЧИЕ СЦЕНАРИИ</span></div><h2 data-i18n="solutionsTitle">С чего начнём<span>?</span></h2><p data-i18n="solutionsDescription">Три направления для быстрого знакомства с ассортиментом.</p></div></div>
+      <div class="solutions-grid">
+        <article class="solution-card solution-dark"><div class="solution-pattern" aria-hidden="true"></div><div class="solution-copy"><span class="solution-code">01 / <span data-i18n="solutionA">ЗАЩИТА И УПРАВЛЕНИЕ</span></span><h3 data-i18n="solutionATitle">Распределение питания</h3><p data-i18n="solutionADesc">Автоматические выключатели, рубильники, контакторы и корпуса щитов.</p><button class="button primary" type="button" data-solution="distribution"><span data-icon="grid"></span><span data-i18n="seeSelection">Смотреть подборку</span></button></div><img src="assets/bench/breaker.webp" class="solution-art art-breaker" alt="" loading="lazy"><img src="assets/bench/disconnect.webp" class="solution-art art-disconnect" alt="" loading="lazy"></article>
+        <article class="solution-card solution-light"><div class="solution-copy"><span class="solution-code">02 / <span data-i18n="solutionB">ЛИНИИ</span></span><h3 data-i18n="solutionBTitle">Изоляция и соединения</h3><p data-i18n="solutionBDesc">Изоляторы, крепёж и комплектующие для линий.</p><button class="button secondary" type="button" data-solution="lines" data-i18n="seeSelection">Смотреть подборку</button></div><img src="assets/bench/insulator.webp" class="solution-art art-insulator" alt="" loading="lazy"></article>
+        <article class="solution-card solution-yellow"><div class="solution-copy"><span class="solution-code">03 / <span data-i18n="solutionC">МОНТАЖ</span></span><h3 data-i18n="solutionCTitle">Измерение и обслуживание</h3><p data-i18n="solutionCDesc">Приборы и монтажные принадлежности.</p><button class="button ink" type="button" data-solution="service" data-i18n="seeSelection">Смотреть подборку</button></div><img src="assets/bench/meter.webp" class="solution-art art-meter" alt="" loading="lazy"></article>
+      </div>
+      <p class="selection-footnote" data-i18n="solutionNote">Подборки знакомят с ассортиментом. Совместимость и технические параметры нужно проверять перед заказом.</p>
+    </section>
+
+    <section class="project-section" id="contact">
+      <div class="project-inner"><div><div class="section-kicker"><span class="section-number">03</span><span data-i18n="projectKicker">ВАШ СЛЕДУЮЩИЙ ПРОЕКТ</span></div><h2><span data-i18n="projectTitle1">От предмета —</span><br><span data-i18n="projectTitle2">к готовой заявке.</span></h2><p data-i18n="projectDesc">Соберите список оборудования и сохраните его для обсуждения. В этой демонстрации ничего не отправляется автоматически.</p><button class="button primary" type="button" data-action="quote"><span data-icon="bag"></span><span data-i18n="openQuote">Открыть заявку</span></button></div><div class="project-steps"><div><span class="step-number">01</span><span class="step-icon" data-icon="cursor"></span><div><h3 data-i18n="step1">Выберите</h3><p data-i18n="step1Desc">Откройте предмет на столе или найдите товар.</p></div></div><div><span class="step-number">02</span><span class="step-icon" data-icon="compare"></span><div><h3 data-i18n="step2">Сравните</h3><p data-i18n="step2Desc">Посмотрите известные характеристики рядом.</p></div></div><div><span class="step-number">03</span><span class="step-icon" data-icon="file"></span><div><h3 data-i18n="step3">Сохраните</h3><p data-i18n="step3Desc">Получите готовый список для коммерческого запроса.</p></div></div></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-main"><div><a href="#workbench" class="brand"><img src="assets/logo-dark.webp" alt="BART ENERGY"></a><p data-i18n="footerCaption">Электрооборудование. Бишкек, Кыргызстан.</p><div class="footer-contact"><span class="footer-contact-label" data-i18n="savedContact">Контакты из каталога</span><a class="footer-phone" href="tel:+996555772319">+996 555 772 319</a><p class="footer-address" data-i18n="savedAddress">Кыргызстан, г. Бишкек, ТК «Табылга», ул. Жибек-Жолу, 150</p></div></div><div class="footer-nav"><a href="#workbench" data-i18n="workbench">Рабочий стол</a><a href="#catalog" data-i18n="catalog">Каталог</a><a href="#solutions" data-i18n="solutions">Решения</a><a href="#contact" data-i18n="contact">Контакты</a></div><div class="footer-demo"><span class="demo-badge"><span class="edition-dot"></span><span data-i18n="demoVersion">Демонстрационная версия</span></span><p data-i18n="footerDemo">Товары из ранее сохранённого каталога BART. Объёмные сцены — художественная визуализация.</p></div></div><div class="footer-bottom"><span>© 2026 BART ENERGY</span><span data-i18n="footerRights">Концепция интерактивной витрины</span><a href="#workbench" data-i18n="backTop">Наверх</a></div></footer>
+
+  <div class="selection-bar" id="selection-bar" hidden><div class="selection-summary"><span data-icon="compare"></span><div><b data-i18n="compare">Сравнение</b><span id="comparison-short"></span></div></div><button type="button" class="button primary" data-action="comparison" data-i18n="openCompare">Открыть</button><button class="icon-button" type="button" data-action="clear-compare" data-title="clearComparison" aria-label="Очистить сравнение"><span data-icon="x"></span></button></div>
+  <dialog class="overlay" id="overlay" aria-labelledby="overlay-title"><div id="overlay-content" class="overlay-content"></div></dialog>
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
